@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ťuk — hry</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ťuk"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FBF5F0"><meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+:root{--bg:#FBF5F0;--ink:#2B1E22;--muted:#6E595F;--soft:#9B868B;--line:#EFE2DC;--card:#FFFFFF;--rose:#BE4668;--rose-d:#8F2F4C;--rose-l:#F7E4E9;--viki:#BE4668;--rosta:#3F6C8F;--viki-l:#F7E4E9;--rosta-l:#E3ECF3;--ok:#4E8F6B;--warn:#C0392B;--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif}
+html,body{margin:0;height:100%;background:var(--bg);overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input{font-family:inherit;-webkit-user-select:text;user-select:text}
+#hry{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);overflow:hidden}
+.h-wrap{width:100%;max-width:640px;margin:0 auto;box-sizing:border-box}
+.h-top{display:flex;align-items:center;gap:12px;padding:16px 20px 8px;flex-shrink:0}
+.h-round{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:22px;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.h-title{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+@media (max-width:374px){.h-top{gap:8px;padding-left:14px;padding-right:14px}.h-top .h-title{font-size:19px}}
+.h-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.h-scroll{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 20px calc(28px + env(safe-area-inset-bottom))}
+.h-card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.h-sec{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:22px 4px 10px}
+.h-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:16px;background:var(--rose);color:#fff;font-weight:600;font-size:15px;text-align:center}
+.h-btn.ghost{background:var(--card);color:var(--rose-d);border:1px solid var(--line)}
+.h-btn.dark{background:var(--ink)}
+.h-btn[disabled]{opacity:.5;pointer-events:none}
+.h-chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.h-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.h-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.h-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:20px;transition:transform .12s}
+.h-tile:active,.h-row:active{transform:scale(.97)}
+.h-art{display:block;flex-shrink:0;line-height:0}
+.h-art svg{display:block;width:100%;height:100%}
+@media (max-width:351px){.h-grid{gap:10px}.h-tile{display:grid;grid-template-columns:56px 1fr;grid-auto-rows:max-content;column-gap:12px;row-gap:3px;align-content:center;min-height:0;padding:12px}.h-tile>*{grid-column:2;margin:0!important;padding-top:0!important}.h-tile>:first-child{grid-column:1;grid-row:1/span 3}}
+.h-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;width:100%;transition:transform .12s}
+.h-ico{width:46px;height:46px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.h-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.h-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.h-game{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.h-stage{flex:1 1 0;min-height:0;position:relative;overflow:hidden;container-type:size}
+.h-foot{flex-shrink:0;padding:8px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.h-note{align-self:flex-start;max-width:86%;padding:9px 13px;border-radius:16px 16px 16px 5px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.35}
+.h-emo{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;transition:transform .12s}
+.h-emo:active{transform:scale(1.25)}
+.h-emorow{display:flex;gap:6px;align-items:center}
+@media (max-width:359px){.h-emorow{gap:4px}.h-emorow .h-emo{width:34px;height:34px;font-size:16px}.h-emorow .h-input{padding:0 10px}}
+.h-saybox{position:fixed;z-index:650;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 72px);width:min(calc(100% - 24px),420px);box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:18px;background:#FBF6F1;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.h-saybox .h-input{font-size:16px;height:44px;border-radius:22px}
+.h-saybox .h-btn{height:44px!important;min-height:0;padding:0 18px!important;border-radius:22px}
+.h-say{position:fixed;z-index:640;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 72px);max-width:min(calc(100% - 24px),420px);box-sizing:border-box;padding:10px 14px;border-radius:16px;background:#fff;color:#2B1E22;border:2px solid;font-size:15px;line-height:1.35;overflow-wrap:anywhere;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.h-input{flex:1 1 0;min-width:0;height:40px;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:0 14px;font-size:16px;color:var(--ink);outline:none}
+.h-sheet-bg{position:fixed;inset:0;z-index:500;background:rgba(43,30,34,.45);display:flex;align-items:flex-end;justify-content:center;animation:hFade .18s ease}
+.h-sheet{width:100%;max-width:560px;box-sizing:border-box;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:hUp .24s cubic-bezier(.2,.8,.2,1)}
+.h-fly{position:fixed;z-index:645;right:16px;top:calc(env(safe-area-inset-top) + 72px);display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:18px;background:#fff;color:#2B1E22;border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.18);font-size:22px;line-height:1.2;pointer-events:none;animation:hFly 2.2s ease forwards}
+.h-fly .n{font-size:13px;font-weight:600}
+.h-end{padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(43,30,34,.45);animation:hUp .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes hFade{from{opacity:0}to{opacity:1}}
+@keyframes hUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes hFly{0%{opacity:0;transform:translateY(-8px)}10%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes hPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes hConf{to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r));opacity:0}}
+.h-conf{position:fixed;z-index:650;width:9px;height:14px;border-radius:2px;pointer-events:none;left:50%;top:38%;animation:hConf 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s !important;transition-duration:.01s !important}}
+</style>
+</head><body>
+<div id="hry"></div>
+<script>window.TUK_CFG={"url": "https://ssjlzmmjroqrcjrfaawd.supabase.co", "key": "sb_publishable_e1Unjf_7BrT0ckpW6gqYiw_gCFOTqtV"};</script>
+<script src="vendor.js?v=1798147515"></script>
+<script src="sync.js?v=1798147515"></script>
+<script>window.TUK_KATALOG=[{"id": "azq", "name": "Pyramida", "icon": "🔺", "blurb": "Kvíz naživo: odpovídej a spoj tři strany pyramidy.", "src": "hry-azq.js?v=1798147515"}, {"id": "dob", "name": "Dobývání", "icon": "♜", "blurb": "Kvíz naživo: dobývej kraje a ubraň svou základnu.", "src": "hry-dob.js?v=1798147515"}, {"id": "duel", "name": "Souboje", "icon": "⚔️", "blurb": "Naživo: sedm krátkých soubojů, pokaždé jiných.", "src": "hry-duel.js?v=1798507036"}, {"id": "kresli", "name": "Kresli a hádej", "icon": "🎨", "blurb": "Naživo: jeden kreslí, druhý hádá.", "src": "hry-kresli.js?v=1798630259"}, {"id": "troufas", "name": "Troufneš si?", "icon": "😏", "blurb": "Naživo: přihazuj, co zvládneš, a pak to ukaž.", "src": "hry-troufas.js?v=1798630259"}, {"id": "bomba", "name": "Bomba", "icon": "💣", "blurb": "Naživo: najdi slovo a pošli bombu dál, než bouchne.", "src": "hry-bomba.js?v=1798630259"}, {"id": "vlna", "name": "Na stejné vlně", "icon": "🌊", "blurb": "Naživo spolu: slovo napoví místo na vlně.", "src": "hry-vlna.js?v=1798630259"}, {"id": "hokej", "name": "Vzdušný hokej", "icon": "🏒", "blurb": "Naživo: dvě pálky, jeden puk, do sedmi gólů.", "src": "hry-hokej.js?v=1798630259"}, {"id": "lzes", "name": "Lžeš!", "icon": "🤥", "blurb": "Naživo: řekni pravdu, nebo si vymýšlej. Pozná to?", "src": "hry-lzes.js?v=1798630259"}, {"id": "mydva", "name": "My dva", "icon": "💞", "blurb": "Jak dobře se znáte? Osm karet, jedna sladěnost.", "src": "hry-mydva.js?v=1798147515"}, {"id": "c4", "name": "Čtyři v řadě", "icon": "🔴", "blurb": "Házej žetony, spoj čtyři dřív než ten druhý.", "src": "hry-c4.js?v=1798147515"}, {"id": "piskvorky", "name": "Piškvorky", "icon": "⭕", "blurb": "Pět v řadě dřív než ten druhý.", "src": "hry-piskvorky.js?v=1798147515"}, {"id": "lode", "name": "Lodě", "icon": "🚢", "blurb": "Rozmísti flotilu a potop tu soupeřovu.", "src": "hry-lode.js?v=1798147515"}, {"id": "sipky", "name": "Šipky", "icon": "🎯", "blurb": "Švihni šipkou na terč a dojdi z 201 přesně na nulu.", "src": "hry-sipky.js?v=1798147515"}, {"id": "kelimky", "name": "Kelímky", "icon": "🥤", "blurb": "Švihni míčkem a vyřaď všech 10 kelímků soupeře.", "src": "hry-kelimky.js?v=1798147515"}, {"id": "slova", "name": "Slova", "icon": "🔤", "blurb": "Najdi v mřížce co nejvíc českých slov za 90 vteřin.", "src": "hry-slova.js?v=1798147515"}, {"id": "minigolf", "name": "Minigolf", "icon": "⛳", "blurb": "Šest jamek na tahy — pokaždé jiné. Kdo má míň ran, vyhrává.", "src": "hry-minigolf.js?v=1798147515"}, {"id": "pexeso", "name": "Pexeso", "icon": "🃏", "blurb": "Najdi víc dvojic než ten druhý.", "src": "hry-pexeso.js?v=1798147515"}, {"id": "sibenice", "name": "Šibenice", "icon": "🕯️", "blurb": "Vymysli slovo pro toho druhého a hádejte po písmenkách.", "src": "hry-sibenice.js?v=1798147515"}, {"id": "missi", "name": "Missi běží", "icon": "🐕", "blurb": "Skákej s Missi přes klády, ovce i potoky.", "src": "hry-missi.js?v=1798147515", "solo": true}, {"id": "utek", "name": "Missi na útěku", "icon": "🐾", "blurb": "Missi utíká babičce a honí kočku. Uhýbej, skákej, podkluzuj.", "src": "hry-utek.js?v=1798147515", "solo": true}, {"id": "vez", "name": "Věž", "icon": "🏗️", "blurb": "Jeřáb houpe patro, ty ho pouštíš na věž. Kolik pater postavíš?", "src": "hry-vez.js?v=1798147515", "solo": true}, {"id": "d2048", "name": "2048", "icon": "🔢", "blurb": "Spojuj stejná čísla a dojdi co nejdál.", "src": "hry-d2048.js?v=1798147515", "solo": true}];</script>
+<script src="hry.js?v=1798630259"></script>
+</body></html>
